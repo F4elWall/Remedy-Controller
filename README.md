@@ -1,5 +1,7 @@
 # Controle de remédios (Remedy Controller)
 
+> **Sobre este projeto:** sou estudante de Defesa Cibernética na FIAP, não sou da área de desenvolvimento. Este projeto foi construído com auxílio de IA (vibe coding), revisado, corrigido e testado por mim, e roda em casa controlando os remédios da família. As decisões são minhas e eu sei explicar como cada parte funciona — o código nasceu de prompts, o entendimento não.
+
 Aplicação **self-hosted** para controlar os medicamentos da família: estoque, horários das doses e avisos quando algo está acabando. Roda na sua própria máquina ou servidor — nenhum dado sai dela, exceto os avisos que você configurar (e-mail e/ou Telegram).
 
 Feita em Python (Flask) + SQLite, com interface web simples. Sem conta, sem nuvem, sem mensalidade.
