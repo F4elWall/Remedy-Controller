@@ -1,0 +1,4 @@
+flask
+apscheduler
+python-dotenv
+pillow

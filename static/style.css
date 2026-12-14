@@ -1,0 +1,248 @@
+/* ===== Cores (mude aqui para trocar o visual) ===== */
+:root {
+  color-scheme: light;
+  --fundo:   #f7faf9;
+  --texto:   #1f3236;
+  --suave:   #5f777b;
+  --verde:   #12807f;
+  --amarelo: #c77b00;
+  --vermelho:#b3261e;
+  --linha:   #dce6e5;
+  --cartao:  #ffffff;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 16px/1.45 "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+main   { max-width: 1200px; margin: 0 auto; padding: 24px; }
+h2     { font-size: 18px; margin: 28px 0 10px; }
+.suave { color: var(--suave); font-size: 14px; }
+.oculto { display: none; }
+
+/* ===== Topo e abas ===== */
+header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 24px;
+  background: var(--cartao);
+  border-bottom: 1px solid var(--linha);
+}
+h1 { font-size: 22px; margin: 0 auto 0 0; }
+
+nav button {
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 8px 14px;
+  font: inherit;
+  color: var(--suave);
+  cursor: pointer;
+}
+nav button.ativa {
+  color: var(--texto);
+  font-weight: 700;
+  border-color: var(--verde);
+}
+
+/* ===== Botões e campos ===== */
+button.btn, input, select {
+  font: inherit;
+  padding: 7px 10px;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  background: var(--cartao);
+  color: var(--texto);
+}
+button.btn { cursor: pointer; }
+button.btn.principal {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: #fff;
+}
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--amarelo);
+}
+
+/* ===== Cards de estoque ===== */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  padding: 14px;
+}
+.card.encerrado { opacity: .55; }
+
+
+.linha { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.acoes .btn { width: 100%; }
+
+/* Barra de dias de estoque */
+.barra {
+  height: 10px;
+  margin: 10px 0 6px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--linha);
+}
+.barra i { display: block; height: 100%; background: var(--verde); }
+.barra.atencao i { background: var(--amarelo); }
+.barra.critico i { background: var(--vermelho); }
+
+/* ===== Tabelas (posologia) ===== */
+table { width: 100%; border-collapse: collapse; background: var(--cartao); }
+th, td { padding: 9px; text-align: left; border-bottom: 1px solid var(--linha); }
+td input { width: 100%; min-width: 70px; }
+tr.esquecida { color: var(--suave); text-decoration: line-through; }
+
+.campo-dose { display: flex; align-items: center; gap: 6px; }
+.campo-dose span { white-space: nowrap; }
+
+/* ===== Painel ===== */
+.sub { margin: 18px 0 8px; font-size: 16px; }
+.estado-box { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.estado { font-weight: 700; }
+.estado.ok  { color: var(--verde); }
+.estado.nao { color: var(--vermelho); }
+.mini { padding: 2px 8px; border: 1px solid var(--linha); border-radius: 6px; background: var(--cartao); color: var(--suave); font: inherit; font-size: 12px; cursor: pointer; }
+li.riscado .hora, li.riscado span:nth-child(2) { color: var(--suave); text-decoration: line-through; }
+
+.compras { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.compra { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 8px; }
+.compra.urgente { border-left: 4px solid var(--vermelho); }
+.compra img, .foto-mini { width: 52px; height: 52px; flex: none; border-radius: 6px; background: #fff; object-fit: contain; }
+.foto-mini { display: grid; place-items: center; font-size: 26px; background: var(--linha); }
+
+/* ===== Estoque ===== */
+.filtros-estoque { display: grid; gap: 10px; margin-bottom: 4px; }
+.pilula .n { margin-left: 4px; font-size: .9em; opacity: .75; }
+.pilula.alerta { border-color: var(--vermelho); color: var(--vermelho); }
+h2 .suave { margin-left: 6px; font-weight: 400; }
+input[type=search] { min-width: 230px; }
+
+.remedio { display: flex; flex-direction: column; padding: 0; }
+.foto {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 180px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--linha);
+  border-radius: 8px 8px 0 0;
+  background: #fff;
+  cursor: pointer;
+}
+.foto img { width: 100%; height: 100%; padding: 8px; object-fit: contain; }
+.foto-vazia { display: grid; place-items: center; height: 100%; font-size: 44px; color: var(--suave); }
+.foto-vazia small { font-size: 12px; }
+
+.selo { position: absolute; top: 8px; right: 8px; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+.selo-vermelho { background: #fdeceb; color: var(--vermelho); }
+.selo-amarelo  { background: #fff4e0; color: #9a5d00; }
+.selo-cinza    { background: #eef2f1; color: var(--suave); }
+
+.corpo { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 12px 14px 14px; }
+.nome  { font-size: 16px; font-weight: 700; line-height: 1.25; }
+.dias  { font-size: 14px; }
+.corpo p { margin: 0; }
+.acoes-card { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; }
+.acoes-card .btn { flex: 1; }
+
+.menu { position: relative; }
+.menu summary { padding: 7px 12px; border: 1px solid var(--linha); border-radius: 6px; background: var(--cartao); list-style: none; cursor: pointer; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu-lista {
+  position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 5;
+  display: grid; min-width: 160px; padding: 4px;
+  background: var(--cartao); border: 1px solid var(--linha); border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(20, 38, 43, .15);
+}
+.menu-lista button { padding: 8px 10px; border: 0; border-radius: 6px; background: none; color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
+.menu-lista button:hover { background: var(--fundo); }
+.menu-lista .perigo { color: var(--vermelho); }
+
+/* Posologia: escolha da pessoa e agenda do dia */
+.pilulas { display: flex; flex-wrap: wrap; gap: 8px; }
+.pilula {
+  padding: 8px 18px;
+  border: 1px solid var(--linha);
+  border-radius: 20px;
+  background: var(--cartao);
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}
+.pilula.ativa { background: var(--verde); border-color: var(--verde); color: #fff; font-weight: 700; }
+
+.agenda { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.agenda-card {
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  border-top: 4px solid var(--verde);
+  border-radius: 8px;
+  padding: 14px;
+}
+.agenda-card.manha { border-top-color: #e6a23c; }
+.agenda-card.noite { border-top-color: #5b6bb5; }
+.agenda-card h3 { margin: 0 0 8px; font-size: 17px; }
+.agenda-card ul { margin: 0; padding: 0; list-style: none; }
+.agenda-card li { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; border-top: 1px solid var(--linha); }
+.agenda-card li img, .agenda-card li .foto-mini { width: 36px; height: 36px; flex: none; align-self: center; border-radius: 6px; background: #fff; object-fit: contain; }
+.agenda-card li .foto-mini { font-size: 18px; background: var(--linha); }
+.agenda-card .hora { min-width: 46px; font-weight: 700; color: var(--verde); }
+.agenda-card .dose { margin-left: auto; white-space: nowrap; color: var(--suave); }
+.aviso { margin: 14px 0 0; padding: 10px 14px; border-radius: 8px; background: #fff4e0; color: #7a4a00; }
+
+/* Filtros das doses */
+.filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 10px 0 12px; }
+.pilulas.pequenas { gap: 6px; }
+.pilulas.pequenas .pilula { padding: 4px 12px; font-size: 14px; }
+.check { display: flex; align-items: center; gap: 6px; color: var(--texto); font-size: 15px; }
+.check input { width: 18px; height: 18px; padding: 0; accent-color: var(--verde); }
+
+/* Janela de foto */
+dialog {
+  width: min(440px, 92vw);
+  padding: 20px;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  background: var(--cartao);
+  color: var(--texto);
+}
+dialog::backdrop { background: rgba(20, 38, 43, .35); }
+dialog h3 { margin: 0 0 6px; }
+.acoes-dialogo { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+
+/* Períodos do dia (posologia) */
+.periodos { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.periodo  { display: flex; align-items: center; gap: 6px; font-size: 15px; color: var(--texto); }
+.periodo input[type=checkbox] { width: 18px; height: 18px; padding: 0; accent-color: var(--verde); }
+.periodo input[type=time]     { width: auto; min-width: 0; padding: 5px 8px; }
+.periodo input:disabled       { opacity: .45; }
+
+/* ===== Formulários (cadastro) ===== */
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+label { display: grid; gap: 4px; font-size: 14px; color: var(--suave); }
+
+#sugestoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+.sugestao  { text-align: left; }

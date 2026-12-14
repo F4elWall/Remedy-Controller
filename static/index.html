@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controle de remédios</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Controle de remédios</h1>
+    <nav id="nav"></nav>
+    <button class="btn" onclick="testarAlertas()">Enviar alertas agora</button>
+  </header>
+
+  <main id="conteudo"></main>
+
+  <dialog id="dialogo-foto">
+    <h3>Foto do remédio</h3>
+    <p class="suave">Copie uma imagem (ou o link dela) e aperte <b>Ctrl+V</b> aqui. Ela é salva neste computador.</p>
+    <label>Ou cole o link da imagem
+      <input id="campo-url" placeholder="https://...">
+    </label>
+    <div class="acoes-dialogo">
+      <button class="btn principal" onclick="usarLinkFoto($('#campo-url').value)">Usar link</button>
+      <button class="btn" onclick="$('#arquivo-foto').click()">Escolher arquivo…</button>
+      <button class="btn" onclick="fecharFoto()">Cancelar</button>
+    </div>
+    <input type="file" id="arquivo-foto" hidden accept="image/*" onchange="escolheuArquivoFoto(this)">
+  </dialog>
+
+  <dialog id="dialogo-duracao">
+    <h3>Ajustar duração do tratamento</h3>
+    <p class="suave" id="duracao-info"></p>
+    <label>Duração total (em dias, contando desde o início)
+      <input type="number" min="1" id="campo-dias" oninput="$('#campo-ate-duracao').value=''">
+    </label>
+    <label>Ou até o dia
+      <input type="date" id="campo-ate-duracao" oninput="$('#campo-dias').value=''">
+    </label>
+    <div class="acoes-dialogo">
+      <button class="btn principal" onclick="salvarDuracao()">Salvar</button>
+      <button class="btn" onclick="tornarContinuo()">Tornar contínuo</button>
+      <button class="btn" onclick="$('#dialogo-duracao').close()">Cancelar</button>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
